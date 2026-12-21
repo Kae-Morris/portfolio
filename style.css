@@ -9,8 +9,7 @@
   --title-size: clamp(2.5rem, 8vw, 6rem);         /* min, grows with screen, max */
   --subtitle-size: 1rem;
   --letter-spacing: 0.12em;
-  --photo-width: 320px;                           /* bigger = fewer columns */
-  --gap: 24px;  
+  --photo-width: 320px;                           /* bigger = fewer columns */ 
   --gap: 24px;
   --row-height: 300px;                                  /* space between photos */
 }

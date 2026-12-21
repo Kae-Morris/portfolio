@@ -124,10 +124,8 @@ def series(photos):
             if p["ratio"]<1 and "best" in p["file"]:
                 thumb = p
                 break
-        print(name, thumb["file"])
         filename = "series-" + name.lower().replace(" ", "-") + ".html"
         title, date = pretty(name)
-        print(repr(title), repr(date))
         page(filename, grid(sorted(group_photos, key=lambda p: p["date"])),
              heading=title, subtitle=date)
 
