@@ -22,7 +22,7 @@ def date_taken(img, path):
 
 REAL_DATES = {
     "Silouttes.jpeg": datetime(2026,6,30),
-    "PantheonPuzzle.jpeg": datetime(2026,6,30)
+    "PantheonPuzzle.jpeg": datetime(2026,6,10)
 }
 
 def load_photos():
