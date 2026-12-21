@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400&display=swap');
+
+/* ===== KNOBS: change these first, then run build.py again ===== */
+:root {
+  --cream: #f5f0e6;                               /* background */
+  --ink: #2b2925;                                 /* text color */
+  --title-font: 'Cormorant Garamond', serif;
+  --body-font: 'Jost', sans-serif;
+  --title-size: clamp(2.5rem, 8vw, 6rem);         /* min, grows with screen, max */
+  --subtitle-size: 1rem;
+  --letter-spacing: 0.12em;
+  --photo-width: 320px;                           /* bigger = fewer columns */
+  --gap: 24px;  
+  --gap: 24px;
+  --row-height: 300px;                                  /* space between photos */
+}
+
+/* ===== Layout ===== */
+body   { margin: 0; background: var(--cream); color: var(--ink);
+         font-family: var(--body-font); font-weight: 300; }
+header { text-align: center; padding: 64px 16px 32px; }
+h1     { margin: 0; font-family: var(--title-font); font-weight: 300;
+         font-size: var(--title-size); letter-spacing: var(--letter-spacing); }
+header p { margin: 4px 0 32px; font-size: var(--subtitle-size);
+           letter-spacing: 0.3em; }
+nav a  { color: inherit; text-decoration: none; margin: 0 14px; }
+h2     { font-family: var(--title-font); font-weight: 500; margin-top: 56px; }
+main   { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
+
+.grid { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.grid img { flex: var(--r) 1 calc(var(--r) * var(--row-height));
+            min-width: 0; height: auto; aspect-ratio: var(--r);
+            align-self: flex-start; }
+.grid::after { content: ""; flex-grow: 1000000; }
+
+/* CHALLENGE 4: make nav links change when you hover (search "css :hover") */
