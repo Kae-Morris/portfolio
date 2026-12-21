@@ -85,11 +85,10 @@ def page(filename, body):
 def chronological(photos):
     return sorted(photos, key=lambda p: p["date"], reverse=True)
 
-HIGHLIGHTS = ["Frolic.jpeg","godess.jpeg","bridgev2.jpeg","centaur.jpeg", "Acedemia.jpeg", "Duomo.jpeg"]
 
 def best(photos):
-    k = [p for p in photos if p["file"] in HIGHLIGHTS]
-    return sorted(k, key=lambda p: HIGHLIGHTS.index(p["file"]))
+    k = [p for p in photos if "best" in p["file"]]
+    return sorted(k, key=lambda p: p["file"])
 
 
 def series(photos):
