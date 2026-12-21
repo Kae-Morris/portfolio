@@ -73,7 +73,7 @@ def page(filename, body, heading=None, subtitle=None):
     else:
         top = """<header>
     <h1>KAELIN MORRIS</h1>
-    <p>photographic art</p>
+    <p>photography</p>
     <nav>
       <a href="index.html">gallery</a>
       <a href="best.html">best</a>
