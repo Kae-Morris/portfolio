@@ -33,4 +33,23 @@ main   { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
             align-self: flex-start; }
 .grid::after { content: ""; flex-grow: 1000000; }
 
+header h2 { margin: 0;
+            font-family: var(--title-font); font-weight: 300;
+            font-size: var(--title-size);
+            letter-spacing: var(--letter-spacing);
+            text-transform: uppercase; }
+
 /* CHALLENGE 4: make nav links change when you hover (search "css :hover") */
+
+.series-grid { display: grid; gap: 48px 40px;
+               grid-template-columns: repeat(3, 1fr);
+               max-width: 900px; margin: 0 auto; }
+.card        { display: block; color: inherit; text-decoration: none; text-align: center; }
+.card img    { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+.card span   { display: block; margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .series-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }

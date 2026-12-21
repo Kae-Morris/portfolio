@@ -21,8 +21,8 @@ def date_taken(img, path):
     return datetime.fromtimestamp(path.stat().st_mtime)  # backup: file date
 
 REAL_DATES = {
-    "Silouttes.jpeg": datetime(2026,6,30),
-    "PantheonPuzzle.jpeg": datetime(2026,6,10)
+    "silouttes.jpeg": datetime(2026,6,30),
+    "pantheonpuzzle.jpeg": datetime(2026,6,10)
 }
 
 def load_photos():
@@ -36,7 +36,7 @@ def load_photos():
         group = path.parent.name
         with Image.open(path) as img:
             taken = date_taken(img, path)
-            taken = REAL_DATES.get(path.name, taken)
+            taken = REAL_DATES.get(path.name.lower(), taken)            
             web = ImageOps.exif_transpose(img).convert("RGB")
         web.thumbnail((1600, 1600))
         name = f"{len(photos):04d}.webp"
@@ -55,7 +55,20 @@ def grid(photos):
     return f'<div class="grid">{tags}</div>'
 
 
-def page(filename, body):
+def page(filename, body, heading=None, subtitle=None):
+    if heading:
+        sub = f"<p>{escape(subtitle)}</p>" if subtitle else ""
+        top = f"<header><h2>{escape(heading)}</h2>{sub}</header>"
+    else:
+        top = """<header>
+    <h1>KAELIN MORRIS</h1>
+    <p>photographic art</p>
+    <nav>
+      <a href="index.html">gallery</a>
+      <a href="best.html">best</a>
+      <a href="series.html">series</a>
+    </nav>
+  </header>"""
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -65,15 +78,7 @@ def page(filename, body):
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>KAELIN MORRIS</h1>
-    <p>photographic art</p>
-    <nav>
-      <a href="index.html">gallery</a>
-      <a href="best.html">best</a>
-      <a href="series.html">series</a>
-    </nav>
-  </header>
+  {top}
   <main>{body}</main>
 </body>
 </html>"""
@@ -88,14 +93,42 @@ def chronological(photos):
 
 def best(photos):
     k = [p for p in photos if "best" in p["file"]]
-    return sorted(k, key=lambda p: p["file"])
+    return sorted(k, key=lambda p: p["date"], reverse = True)
 
+
+def pretty(folder):
+    """'26-06-14_europe_cull' -> ('europe cull', '26/06/14')"""
+    date, _, title = folder.partition("_")
+    if title and all(x.isdigit() for x in date.split("-")):
+        return title.replace("_", " ").replace("-", " "), date.replace("-", "/")
+    return folder.replace("_", " ").replace("-", " "), ""
 
 def series(photos):
-    # CHALLENGE 3: return HTML with a heading and a grid for each group.
-    # Hint: build a dictionary {group name: [photos]}, loop over it,
-    # and use f"<h2>{name}</h2>" + grid(group_photos)
-    return grid(photos)
+    groups = {}
+    for p in photos:
+        groups.setdefault(p["group"], []).append(p)
+    cards=[]
+    for name, group_photos in groups.items():
+        thumb = None
+        for p in group_photos:
+            if p["ratio"]<1 and "best" in p["file"]:
+                thumb = p
+                break
+        print(name, thumb["file"])
+        filename = "series-" + name.lower().replace(" ", "-") + ".html"
+        title, date = pretty(name)
+        print(repr(title), repr(date))
+        page(filename, grid(sorted(group_photos, key=lambda p: p["date"])),
+             heading=title, subtitle=date)
+
+        cards.append(
+            f'<a class="card" href="{filename}">'
+            f'<img src="{thumb["src"]}" alt="{escape(title)}">'
+            f'<span>{escape(title)}</span></a>'
+        )
+
+
+    return '<div class="series-grid">' + "".join(cards) + '</div>'
 
 
 # -------------------------------------------------
@@ -103,7 +136,7 @@ def series(photos):
 photos = load_photos()
 page("index.html", grid(chronological(photos)))
 page("best.html", grid(best(photos)))
-page("series.html", series(photos))
+page("series.html", series(photos), heading="series")
 shutil.copy("style.css", OUT / "style.css")
 print(f"Built {len(photos)} photos. Open docs/index.html")
 
