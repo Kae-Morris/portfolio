@@ -38,9 +38,9 @@ def load_photos():
             taken = date_taken(img, path)
             taken = REAL_DATES.get(path.name, taken)
             web = ImageOps.exif_transpose(img).convert("RGB")
-        web.thumbnail((1000, 1000))
+        web.thumbnail((1600, 1600))
         name = f"{len(photos):04d}.webp"
-        web.save(OUT / "img" / name, "WEBP", quality=70, method=6)
+        web.save(OUT / "img" / name, quality=80, optimize=True, progressive=True, exif=b"")
         photos.append({"src": f"img/{name}", "file": path.name,
                "group": group, "date": taken,
                "ratio": web.width / web.height})
