@@ -61,3 +61,7 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
   .row { flex-direction: column; }
   .row img { flex: none; width: 100%; }
 }
+
+.home { position: absolute; top: 20px; left: 20px;
+        font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+        color: inherit; text-decoration: none; }

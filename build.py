@@ -68,7 +68,8 @@ def rows_grid(photos, per_row=3):
 def page(filename, body, heading=None, subtitle=None):
     if heading:
         sub = f"<p>{escape(subtitle)}</p>" if subtitle else ""
-        top = f"<header><h2>{escape(heading)}</h2>{sub}</header>"
+        top = (f'<a class="home" href="index.html">← home</a>'
+               f'<header><h2>{escape(heading)}</h2>{sub}</header>')    
     else:
         top = """<header>
     <h1>KAELIN MORRIS</h1>
