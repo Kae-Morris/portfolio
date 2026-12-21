@@ -53,3 +53,7 @@ header h2 { margin: 0;
 }
 
 header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
+
+.rows    { display: flex; flex-direction: column; gap: var(--gap); }
+.row     { display: flex; gap: var(--gap); align-items: flex-start; }
+.row img { flex: var(--r) 1 0px; min-width: 0; height: auto; aspect-ratio: var(--r); }

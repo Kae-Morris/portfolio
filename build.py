@@ -54,6 +54,16 @@ def grid(photos):
     )
     return f'<div class="grid">{tags}</div>'
 
+def rows_grid(photos, per_row=3):
+    rows = ""
+    for i in range(0, len(photos), per_row):
+        imgs = "".join(
+            f'<img src="{p["src"]}" style="--r:{p["ratio"]}" alt="{escape(p["group"])}" loading="lazy">'
+            for p in photos[i:i + per_row]
+        )
+        rows += f'<div class="row">{imgs}</div>'
+    return f'<div class="rows">{rows}</div>'
+
 
 def page(filename, body, heading=None, subtitle=None):
     if heading:
@@ -135,7 +145,7 @@ def series(photos):
 
 photos = load_photos()
 page("index.html", grid(chronological(photos)))
-page("best.html", grid(best(photos)))
+page("best.html", rows_grid(best(photos)))
 page("series.html", series(photos), heading="series")
 shutil.copy("style.css", OUT / "style.css")
 print(f"Built {len(photos)} photos. Open docs/index.html")
