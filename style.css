@@ -23,6 +23,8 @@ h1     { margin: 0; font-family: var(--title-font); font-weight: 300;
 header p { margin: 4px 0 32px; font-size: var(--subtitle-size);
            letter-spacing: 0.3em; }
 nav a  { color: inherit; text-decoration: none; margin: 0 14px; }
+nav a:hover{text-decoration: underline; font-weight: 500; 
+            transform: translateY(-2px); } 
 h2     { font-family: var(--title-font); font-weight: 500; margin-top: 56px; }
 main   { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
 
@@ -38,7 +40,6 @@ header h2 { margin: 0;
             letter-spacing: var(--letter-spacing);
             text-transform: uppercase; }
 
-/* CHALLENGE 4: make nav links change when you hover (search "css :hover") */
 
 .series-grid { display: grid; gap: 48px 40px;
                grid-template-columns: repeat(3, 1fr);
@@ -46,6 +47,11 @@ header h2 { margin: 0;
 .card        { display: block; color: inherit; text-decoration: none; text-align: center; }
 .card img    { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
 .card span   { display: block; margin-top: 12px; }
+.card span { display: inline-block; transition: all 0.2s; }
+
+.card:hover span { text-decoration: underline;
+                   font-weight: 500;
+                   transform: translateY(-2px); }
 
 @media (max-width: 700px) {
   .series-grid { grid-template-columns: repeat(2, 1fr); }
@@ -65,3 +71,8 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
 .home { position: absolute; top: 20px; left: 20px;
         font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
         color: inherit; text-decoration: none; }
+        .home { transition: all 0.2s; }
+
+.home:hover { text-decoration: underline;
+              font-weight: 500;
+              transform: translateY(-2px); }
