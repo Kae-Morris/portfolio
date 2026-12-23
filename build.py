@@ -24,7 +24,12 @@ REAL_DATES = {
     "silouttes.jpeg": datetime(2026,6,30),
     "pantheonpuzzlebest.jpeg": datetime(2026,6,10),
     "_mg_3786.png": datetime(2026,9,5),
-    "_mg_3618.png": datetime(2026,8,28)
+    "_mg_3618.png": datetime(2026,8,28),
+    "collagebest.jpeg": datetime(2026, 5, 20),
+    "davissurrealbest.jpeg": datetime(2026, 6, 8),
+    "physicsphotobest.jpeg": datetime(2026, 6, 10),
+    "sdlibrary.jpeg": datetime(2025, 4, 20),
+    "sdslow.png": datetime(2026, 4, 21),
 }
 
 def load_photos():
@@ -121,7 +126,7 @@ def series(photos):
     for p in photos:
         groups.setdefault(p["group"], []).append(p)
     cards=[]
-    for name, group_photos in groups.items():
+    for name, group_photos in sorted(groups.items(),reverse=True):
         thumb = None
         for p in group_photos:
             if p["ratio"]<1 and "best" in p["file"]:
@@ -129,7 +134,7 @@ def series(photos):
                 break
         filename = "series-" + name.lower().replace(" ", "-") + ".html"
         title, date = pretty(name)
-        page(filename, grid(sorted(group_photos, key=lambda p: p["date"])),
+        page(filename, grid(sorted(group_photos, key=lambda p: p["date"],reverse=True)),
              heading=title, subtitle=date)
 
         cards.append(
