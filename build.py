@@ -22,7 +22,9 @@ def date_taken(img, path):
 
 REAL_DATES = {
     "silouttes.jpeg": datetime(2026,6,30),
-    "pantheonpuzzle.jpeg": datetime(2026,6,10)
+    "pantheonpuzzlebest.jpeg": datetime(2026,6,10),
+    "_mg_3786.png": datetime(2026,9,5),
+    "_mg_3618.png": datetime(2026,8,28)
 }
 
 def load_photos():
@@ -68,8 +70,8 @@ def rows_grid(photos, per_row=3):
 def page(filename, body, heading=None, subtitle=None):
     if heading:
         sub = f"<p>{escape(subtitle)}</p>" if subtitle else ""
-        top = (f'<a class="home" href="index.html">← home</a>'
-               f'<header><h2>{escape(heading)}</h2>{sub}</header>')    
+        top = (f'<a class="home" href="index.html" onclick="if (history.length > 1) {{ history.back(); return false; }}">← back</a>'
+                f'<header><h2>{escape(heading)}</h2>{sub}</header>')    
     else:
         top = """<header>
     <h1>KAELIN MORRIS</h1>
