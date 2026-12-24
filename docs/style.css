@@ -76,3 +76,14 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
 .home:hover { text-decoration: underline;
               font-weight: 500;
               transform: translateY(-2px); }
+
+@media (max-width: 700px) {
+  :root { --gap: 12px; --title-size: 2.2rem; }
+  header { padding: 72px 12px 24px; }     /* room so the back button doesn't hit the title */
+  main   { padding: 0 12px 48px; }
+  .series-grid { gap: 28px 16px; }
+
+  /* best page: stack instead of 3 tiny photos across */
+  .row     { flex-direction: column; }
+  .row img { flex: none; width: 100%; }
+}
