@@ -88,5 +88,5 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
   .row  { display: contents; }
   .row img { flex: var(--r) 1 calc(var(--r) * var(--row-height));
              align-self: flex-start; }
-  .rows::after { content: ""; flex-grow: 1000000; }
+  .grid::after, .rows::after { display: none; }
 }
