@@ -86,7 +86,7 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
   /* best page: flow like the gallery instead of fixed rows of 3 */
   .rows { flex-direction: row; flex-wrap: wrap; }
   .row  { display: contents; }
-  .row img { flex: var(--r) 1 calc(var(--r) * var(--row-height));
-             align-self: flex-start; }
+  .grid img, .row img { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row-height));
+                      align-self: flex-start; }
   .grid::after, .rows::after { display: none; }
 }
