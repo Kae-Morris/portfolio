@@ -78,12 +78,15 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
               transform: translateY(-2px); }
 
 @media (max-width: 700px) {
-  :root { --gap: 12px; --title-size: 2.2rem; }
-  header { padding: 72px 12px 24px; }     /* room so the back button doesn't hit the title */
+  :root { --gap: 12px; --row-height: 240px; --title-size: 2.2rem; }
+  header { padding: 72px 12px 24px; }
   main   { padding: 0 12px 48px; }
   .series-grid { gap: 28px 16px; }
 
-  /* best page: stack instead of 3 tiny photos across */
-  .row     { flex-direction: column; }
-  .row img { flex: none; width: 100%; }
+  /* best page: flow like the gallery instead of fixed rows of 3 */
+  .rows { flex-direction: row; flex-wrap: wrap; }
+  .row  { display: contents; }
+  .row img { flex: var(--r) 1 calc(var(--r) * var(--row-height));
+             align-self: flex-start; }
+  .rows::after { content: ""; flex-grow: 1000000; }
 }
