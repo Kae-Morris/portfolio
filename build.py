@@ -3,6 +3,7 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 import shutil
+import hashlib
 
 from PIL import Image, ImageOps
 
@@ -44,24 +45,32 @@ REAL_DATES = {
 }
 
 def load_photos():
-    """Makes web-sized copies and returns a list of dicts, one per photo."""
-    shutil.rmtree(OUT / "img", ignore_errors=True)
-    (OUT / "img").mkdir(parents=True)
-    photos = []
+    """Makes web-sized copies (only for new/changed photos) and returns a list of dicts."""
+    img_dir = OUT / "img"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    photos, keep = [], set()
     for path in sorted(PHOTOS.rglob("*")):
         if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
             continue
-        group = path.parent.name
+        st = path.stat()
+        key = f"{path}-{st.st_size}-{st.st_mtime_ns}-1600-80"
+        name = hashlib.md5(key.encode()).hexdigest()[:12] + ".webp"
+        keep.add(name)
         with Image.open(path) as img:
             taken = date_taken(img, path)
-            taken = REAL_DATES.get(path.name.lower(), taken)            
-            web = ImageOps.exif_transpose(img).convert("RGB")
-        web.thumbnail((1600, 1600))
-        name = f"{len(photos):04d}.webp"
-        web.save(OUT / "img" / name, quality=80, optimize=True, progressive=True, exif=b"")
+            taken = REAL_DATES.get(path.name.lower(), taken)
+            if not (img_dir / name).exists():
+                web = ImageOps.exif_transpose(img).convert("RGB")
+                web.thumbnail((1600, 1600))
+                web.save(img_dir / name, quality=80)
+        with Image.open(img_dir / name) as out:
+            ratio = out.width / out.height
         photos.append({"src": f"img/{name}", "file": path.name,
-               "group": group, "date": taken,
-               "ratio": web.width / web.height})
+                       "group": path.parent.name, "date": taken,
+                       "ratio": ratio})
+    for f in img_dir.iterdir():          # delete copies of removed photos
+        if f.name not in keep:
+            f.unlink()
     return photos
 
 
