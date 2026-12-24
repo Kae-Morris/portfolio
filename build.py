@@ -26,10 +26,21 @@ REAL_DATES = {
     "_mg_3786.png": datetime(2026,9,5),
     "_mg_3618.png": datetime(2026,8,28),
     "collagebest.jpeg": datetime(2026, 5, 20),
-    "davissurrealbest.jpeg": datetime(2026, 6, 8),
-    "physicsphotobest.jpeg": datetime(2026, 6, 10),
-    "sdlibrary.jpeg": datetime(2025, 4, 20),
-    "sdslow.png": datetime(2026, 4, 21),
+    "davissurrealbest.jpeg": datetime(2026, 5, 20),
+    "physicsphotobest.jpeg": datetime(2026, 5, 20),
+    "sdlibrary.jpeg": datetime(2026, 5, 20),
+    "sdslow.png": datetime(2026, 5, 20),
+
+    "blur.png": datetime(2026, 5, 20),
+    "burglar.png": datetime(2026, 5, 20),
+    "finalblur.jpeg": datetime(2026, 5, 20),
+    "flagman.png": datetime(2026, 5, 20),
+    "floweronebest.jpeg": datetime(2026, 5, 20),
+    "lightpaint.jpeg": datetime(2026, 5, 20),
+    "spgratebest.jpeg": datetime(2026, 5, 20),
+    "sporange.jpeg": datetime(2026, 5, 20),
+    "spstudying.jpeg": datetime(2026, 5, 20),
+    "starebest.jpeg": datetime(2026, 5, 20),
 }
 
 def load_photos():
