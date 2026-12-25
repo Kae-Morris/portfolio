@@ -23,7 +23,7 @@ def date_taken(img, path):
 
 REAL_DATES = {
     "silouttes.jpeg": datetime(2026,6,30),
-    "pantheonpuzzlebest.jpeg": datetime(2026,6,10),
+    "pantheonpuzzle.png": datetime(2026,6,10),
     "_mg_3786.png": datetime(2026,9,5),
     "_mg_3618.png": datetime(2026,8,28),
     "collagebest.jpeg": datetime(2026, 5, 20),
@@ -42,6 +42,33 @@ REAL_DATES = {
     "sporange.jpeg": datetime(2026, 5, 20),
     "spstudying.jpeg": datetime(2026, 5, 20),
     "starebest.jpeg": datetime(2026, 5, 20),
+        # mountains
+    "_mg_2604.jpg": datetime(2026,6,17),
+    "_mg_2616best.png": datetime(2026,6,17),
+    "_mg_2617.jpg": datetime(2026,6,17),
+    "_mg_2648.png": datetime(2026,6,17),
+    "_mg_2673.png": datetime(2026,6,17),
+    "_mg_2714.jpg": datetime(2026,6,17),
+    "_mg_2780.jpg": datetime(2026,6,17),
+    "_mg_2870.png": datetime(2026,6,17),
+    "_mg_2875.jpg": datetime(2026,6,17),
+    "_mg_2882.jpg": datetime(2026,6,17),
+    "_mg_2883.jpg": datetime(2026,6,17),
+    # florence
+    "duomo.png": datetime(2026,6,18),
+    "posiden.png": datetime(2026,6,18),
+    "fishman.png": datetime(2026,6,18),
+    "shepard.png": datetime(2026,6,18),
+    "muscle.png": datetime(2026,6,18),
+    "courtyard.png": datetime(2026,6,18),
+    "painting.png": datetime(2026,6,18),
+    # rome
+    "colleseum.png": datetime(2026,6,19),
+    "forumbest.png": datetime(2026,6,19),
+    "fountainbest.png": datetime(2026,6,19),
+    "design.png": datetime(2026,6,19),
+    "sill.png": datetime(2026,6,19),
+    "pantheonpuzzlebest.jpeg": datetime(2026,6,19),
 }
 
 def load_photos():
