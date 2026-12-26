@@ -119,21 +119,25 @@ def rows_grid(photos, per_row=3):
     return f'<div class="rows">{rows}</div>'
 
 
-def page(filename, body, heading=None, subtitle=None):
-    if heading:
+
+def page(filename, body, heading=None, subtitle=None, bare=False, back=False):
+    if bare:
+        top = ""
+
+    elif heading:
         sub = f"<p>{escape(subtitle)}</p>" if subtitle else ""
-        top = (f'<a class="home" href="index.html" onclick="if (history.length > 1) {{ history.back(); return false; }}">← back</a>'
-                f'<header><h2>{escape(heading)}</h2>{sub}</header>')    
+        back_link = (
+            '<a class="home" href="index.html" onclick="if (history.length > 1) { history.back(); return false; }">← back</a>'
+            if back or heading in ("Gallery", "Best", "Series") else ""
+        )
+        top = (
+            f'{back_link}'
+            f'<header><h2>{escape(heading)}</h2>{sub}</header>'
+        )
+
     else:
-        top = """<header>
-    <h1>KAELIN MORRIS</h1>
-    <p>photography</p>
-    <nav>
-      <a href="index.html">gallery</a>
-      <a href="best.html">best</a>
-      <a href="series.html">series</a>
-    </nav>
-  </header>"""
+        top = ""
+
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -147,10 +151,30 @@ def page(filename, body, heading=None, subtitle=None):
   <main>{body}</main>
 </body>
 </html>"""
+
     (OUT / filename).write_text(html, encoding="utf-8")
+
+    
 
 
 # ---------------- YOUR CHALLENGES ----------------
+
+def home_body():
+    src = Path("home.jpg")
+    if src.exists():
+        with Image.open(src) as img:
+            web = ImageOps.exif_transpose(img).convert("RGB")
+            web.thumbnail((2000, 2000))
+            web.save(OUT / "home.webp", quality=80)
+    return """<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text"><h1>KAELIN MORRIS</h1><p>photography</p></div>
+</section>
+<section class="home-links">
+  <a href="gallery.html">gallery</a>
+  <a href="best.html">best</a>
+  <a href="series.html">series</a>
+</section>"""
 
 def chronological(photos):
     return sorted(photos, key=lambda p: p["date"], reverse=True)
@@ -182,7 +206,7 @@ def series(photos):
         filename = "series-" + name.lower().replace(" ", "-") + ".html"
         title, date = pretty(name)
         page(filename, grid(sorted(group_photos, key=lambda p: p["date"],reverse=True)),
-             heading=title, subtitle=date)
+             heading=title, subtitle=date, back=True)
 
         cards.append(
             f'<a class="card" href="{filename}">'
@@ -197,9 +221,10 @@ def series(photos):
 # -------------------------------------------------
 
 photos = load_photos()
-page("index.html", grid(chronological(photos)))
-page("best.html", rows_grid(best(photos)))
-page("series.html", series(photos), heading="series")
+page("index.html", home_body(), bare=True)
+page("gallery.html", grid(chronological(photos)), heading="Gallery")
+page("best.html", rows_grid(best(photos)), heading="Best")
+page("series.html", series(photos), heading="Series")
 shutil.copy("style.css", OUT / "style.css")
 print(f"Built {len(photos)} photos. Open docs/index.html")
 
