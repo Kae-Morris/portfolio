@@ -56,15 +56,23 @@ header h2 { margin: 0;
                    font-weight: 500;
                    transform: translateY(-2px); }
 
-.hero      { position: relative; min-height: 70vh; margin-left: -16px; margin-right: -16px;
-             display: flex; align-items: center; justify-content: center; text-align: center; }
-.hero-bg   { position: absolute; top: 60px; right: 0px;bottom: 10px;left: 0px;
+.hero { position: relative; min-height: 70vh; margin: 24px 24px 0;
+        display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero-bg   { position: absolute; inset: 0;
              background: url(home.webp) center/ cover no-repeat; opacity: 0.35; }
 .hero-text { position: relative; }
 .hero-text p { margin: 4px 0 0; letter-spacing: 0.3em; }
 .home-links { display: flex; justify-content: center; gap: 48px; padding: 32px 16px; }
 .home-links a { color: inherit; text-decoration: none;
-                letter-spacing: 0.2em; text-transform: uppercase; }
+                letter-spacing: 0.2em;}
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+         align-items: center; max-width: 1100px; margin: 0 auto;
+         padding: 0 16px 64px; }
+.about img { width: 100%; display: block; }
+.about-text p { line-height: 1.7; letter-spacing: 0.04em; margin: 0 0 1em; }
+.about-text a { color: inherit; text-decoration: none; }
+.about-text a:hover { text-decoration: underline; }
      
 
 @media (max-width: 700px) {
@@ -103,4 +111,5 @@ header h2 + p { font-size: 0.8rem; letter-spacing: 0.25em; margin: 8px 0 32px; }
   .grid img, .row img { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row-height));
                       align-self: flex-start; }
   .grid::after, .rows::after { display: none; }
+  .about { grid-template-columns: 1fr; }
 }

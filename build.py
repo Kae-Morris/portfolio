@@ -21,55 +21,36 @@ def date_taken(img, path):
             pass
     return datetime.fromtimestamp(path.stat().st_mtime)  # backup: file date
 
-REAL_DATES = {
-    "silouttes.jpeg": datetime(2026,6,30),
-    "pantheonpuzzle.png": datetime(2026,6,10),
-    "_mg_3786.png": datetime(2026,9,5),
-    "_mg_3618.png": datetime(2026,8,28),
-    "collagebest.jpeg": datetime(2026, 5, 20),
-    "davissurrealbest.jpeg": datetime(2026, 5, 20),
-    "physicsphotobest.jpeg": datetime(2026, 5, 20),
-    "sdlibrary.jpeg": datetime(2026, 5, 20),
-    "sdslow.png": datetime(2026, 5, 20),
-
-    "blur.png": datetime(2026, 5, 20),
-    "burglar.png": datetime(2026, 5, 20),
-    "finalblur.jpeg": datetime(2026, 5, 20),
-    "flagman.png": datetime(2026, 5, 20),
-    "floweronebest.jpeg": datetime(2026, 5, 20),
-    "lightpaint.jpeg": datetime(2026, 5, 20),
-    "spgratebest.jpeg": datetime(2026, 5, 20),
-    "sporange.jpeg": datetime(2026, 5, 20),
-    "spstudying.jpeg": datetime(2026, 5, 20),
-    "starebest.jpeg": datetime(2026, 5, 20),
-        # mountains
-    "_mg_2604.jpg": datetime(2026,6,17),
-    "_mg_2616best.png": datetime(2026,6,17),
-    "_mg_2617.jpg": datetime(2026,6,17),
-    "_mg_2648.png": datetime(2026,6,17),
-    "_mg_2673.png": datetime(2026,6,17),
-    "_mg_2714.jpg": datetime(2026,6,17),
-    "_mg_2780.jpg": datetime(2026,6,17),
-    "_mg_2870.png": datetime(2026,6,17),
-    "_mg_2875.jpg": datetime(2026,6,17),
-    "_mg_2882.jpg": datetime(2026,6,17),
-    "_mg_2883.jpg": datetime(2026,6,17),
-    # florence
-    "duomo.png": datetime(2026,6,18),
-    "posiden.png": datetime(2026,6,18),
-    "fishman.png": datetime(2026,6,18),
-    "shepard.png": datetime(2026,6,18),
-    "muscle.png": datetime(2026,6,18),
-    "courtyard.png": datetime(2026,6,18),
-    "painting.png": datetime(2026,6,18),
-    # rome
-    "colleseum.png": datetime(2026,6,19),
-    "forumbest.png": datetime(2026,6,19),
-    "fountainbest.png": datetime(2026,6,19),
-    "design.png": datetime(2026,6,19),
-    "sill.png": datetime(2026,6,19),
-    "pantheonpuzzlebest.jpeg": datetime(2026,6,19),
+DATE_GROUPS = {
+    datetime(2026, 5, 20): [          # intro to photography
+        "asp01forrest.jpeg", "asp02gratebest.jpeg", "asp03orange.jpeg",
+        "asp04studying.jpeg", "asp05oranges.jpeg", "asp06sunbeam.jpeg",
+        "finalbest.jpeg", "finalblur.jpeg", "lightpaint.jpeg",
+        "bstudio0starebest.jpeg", "bstudioblur.png", "bstudioburglar.png",
+        "bstudioflagman.png",
+        "collagebest.jpeg", "davissurrealbest.jpeg", "physicsphotobest.jpeg",
+        "sdlibrary.jpeg", "sdslow.png",
+    ],
+    datetime(2026, 6, 17): [          # mountains
+        "_mg_2604.jpg", "_mg_2616best.png", "_mg_2617.jpg", "_mg_2648.png",
+        "_mg_2673.png", "_mg_2714.jpg", "_mg_2780.jpg", "_mg_2870.png",
+        "_mg_2875.jpg", "_mg_2882.jpg", "_mg_2883.jpg",
+    ],
+    datetime(2026, 6, 18): [          # florence
+        "duomo.png", "posiden.png", "fishman.png", "shepard.png",
+        "muscle.png", "courtyard.png", "painting.png",
+    ],
+    datetime(2026, 6, 19): [          # rome
+        "colleseum.png", "forumbest.png", "fountainbest.png",
+        "design.png", "sill.png", "pantheonpuzzlebest.jpeg",
+    ],
+    datetime(2026, 6, 30): ["silouttes.jpeg"],
+    datetime(2026, 6, 10): ["pantheonpuzzle.png"],
+    datetime(2026, 9, 5):  ["_mg_3786.png"],
+    datetime(2026, 8, 28): ["_mg_3618.png"],
 }
+
+REAL_DATES = {name: d for d, names in DATE_GROUPS.items() for name in names}
 
 def load_photos():
     """Makes web-sized copies (only for new/changed photos) and returns a list of dicts."""
@@ -137,7 +118,7 @@ def page(filename, body, heading=None, subtitle=None, bare=False, back=False):
 
     else:
         top = ""
-
+    content= body if bare else f"<main>{body}</main>"
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -148,7 +129,7 @@ def page(filename, body, heading=None, subtitle=None, bare=False, back=False):
 </head>
 <body>
   {top}
-  <main>{body}</main>
+  {content}
 </body>
 </html>"""
 
@@ -166,6 +147,12 @@ def home_body():
             web = ImageOps.exif_transpose(img).convert("RGB")
             web.thumbnail((2000, 2000))
             web.save(OUT / "home.webp", quality=80)
+    bio = Path("bio.jpg")
+    if bio.exists():
+        with Image.open(bio) as img:
+            web = ImageOps.exif_transpose(img).convert("RGB")
+            web.thumbnail((1000, 1000))
+            web.save(OUT / "bio.webp", quality=80)
     return """<section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-text"><h1>KAELIN MORRIS</h1><p>photography</p></div>
@@ -174,6 +161,21 @@ def home_body():
   <a href="gallery.html">gallery</a>
   <a href="best.html">best</a>
   <a href="series.html">series</a>
+</section>
+<section class="about" id="about">
+  <img src="bio.webp" alt="Kaelin Morris">
+  <div class="about-text">
+    <p>I'm Kaelin Morris, a photographer from the East Bay, now studying
+    economics at UC Davis. I shoot on a Canon EOS R100 and spend a lot of time in photoshop
+    along with creating images in camera.</p>
+    <p>I got started in an intro to photography class in high school, and I've
+    been experimenting ever since, from the mountains to Florence and Rome,
+    along with portraits and whatever catches my eye.</p>
+    <p>For inquiries, message me on Instagram
+    (<a href="https://instagram.com/kmorris.visuals">@kmorris.visuals</a>) or
+    email me at
+    <a href="mailto:kae.kmorris@gmail.com">kae.kmorris@gmail.com</a>.</p>
+  </div>
 </section>"""
 
 def chronological(photos):
