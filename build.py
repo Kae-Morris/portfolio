@@ -48,6 +48,7 @@ DATE_GROUPS = {
     datetime(2026, 6, 10): ["pantheonpuzzle.png"],
     datetime(2026, 9, 5):  ["_mg_3786.png"],
     datetime(2026, 8, 28): ["_mg_3618.png"],
+    datetime(2026, 10, 30): ["logan.jpeg"],
 }
 
 REAL_DATES = {name: d for d, names in DATE_GROUPS.items() for name in names}
