@@ -159,19 +159,19 @@ def home_body():
   <div class="hero-text"><h1>KAELIN MORRIS</h1><p>photography</p></div>
 </section>
 <section class="home-links">
-  <a href="gallery.html">gallery</a>
   <a href="best.html">best</a>
   <a href="series.html">series</a>
+  <a href="gallery.html">gallery</a>
 </section>
 <section class="about" id="about">
   <img src="bio.webp" alt="Kaelin Morris">
   <div class="about-text">
     <p>I'm Kaelin Morris, a photographer from the East Bay, now studying
-    economics at UC Davis. I shoot on a Canon EOS R100 and spend a lot of time in photoshop
-    along with creating images in camera.</p>
+    economics at UC Davis. I shoot digital and spend a lot of time playing around in photoshop.</p>
     <p>I got started in an intro to photography class in high school, and I've
-    been experimenting ever since, from the mountains to Florence and Rome,
-    along with portraits and whatever catches my eye.</p>
+    been experimenting ever since. From huge mountains, to European cities, 
+    to a mundane walk to class, I love capturing the world around me through
+    these pieces of glass.</p>
     <p>For inquiries, message me on Instagram
     (<a href="https://instagram.com/kmorris.visuals">@kmorris.visuals</a>) or
     email me at
@@ -225,9 +225,9 @@ def series(photos):
 
 photos = load_photos()
 page("index.html", home_body(), bare=True)
-page("gallery.html", grid(chronological(photos)), heading="Gallery")
 page("best.html", rows_grid(best(photos)), heading="Best")
 page("series.html", series(photos), heading="Series")
+page("gallery.html", grid(chronological(photos)), heading="Gallery")
 shutil.copy("style.css", OUT / "style.css")
 print(f"Built {len(photos)} photos. Open docs/index.html")
 
