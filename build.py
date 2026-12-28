@@ -166,8 +166,9 @@ def home_body():
 <section class="about" id="about">
   <img src="bio.webp" alt="Kaelin Morris">
   <div class="about-text">
-    <p>I'm Kaelin Morris, a photographer from the East Bay, now studying
-    economics at UC Davis. I shoot digital and spend a lot of time playing around in photoshop.</p>
+    <p>Hi! I'm Kaelin Morris, a photographer from the East Bay, now studying
+    economics at UC Davis. I shoot digital and love spending time playing around in Photoshop.
+    Recently I have been dabbling in portraiture, so if you want photos taken, reach out!</p>
     <p>I got started in an intro to photography class in high school, and I've
     been experimenting ever since. From huge mountains, to European cities, 
     to a mundane walk to class, I love capturing the world around me through
