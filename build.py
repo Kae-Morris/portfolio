@@ -38,7 +38,7 @@ DATE_GROUPS = {
     ],
     datetime(2026, 6, 18): [          # florence
         "duomo.png", "posiden.png", "fishman.png", "shepard.png",
-        "muscle.png", "courtyard.png", "painting.png",
+        "musclebest.png", "courtyard.png", "painting.png",
     ],
     datetime(2026, 6, 19): [          # rome
         "colleseum.png", "forumbest.png", "fountainbest.png",
@@ -202,11 +202,15 @@ def series(photos):
         groups.setdefault(p["group"], []).append(p)
     cards=[]
     for name, group_photos in sorted(groups.items(),reverse=True):
+        if name == "misc":
+            continue
         thumb = None
         for p in group_photos:
             if p["ratio"]<1 and "best" in p["file"]:
                 thumb = p
                 break
+        if thumb is None:
+            thumb = group_photos[0]
         filename = "series-" + name.lower().replace(" ", "-") + ".html"
         title, date = pretty(name)
         page(filename, grid(sorted(group_photos, key=lambda p: p["date"],reverse=True)),
