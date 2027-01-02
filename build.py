@@ -186,7 +186,7 @@ def chronological(photos):
 
 def best(photos):
     k = [p for p in photos if "best" in p["file"]]
-    return sorted(k, key=lambda p: p["date"], reverse = True)
+    return sorted(k, key=lambda p: p["group"], reverse = True)
 
 
 def pretty(folder):
@@ -202,7 +202,7 @@ def series(photos):
         groups.setdefault(p["group"], []).append(p)
     cards=[]
     for name, group_photos in sorted(groups.items(),reverse=True):
-        if name == "misc":
+        if name == "0misc":
             continue
         thumb = None
         for p in group_photos:
